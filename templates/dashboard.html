@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – BusPass Cloud{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <!-- ── Welcome Header ──────────────────────────────────── -->
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-5">
+    <div>
+      <h1 class="page-title mb-1">
+        Hello, <span class="text-accent">{{ current_user.username }}</span> 👋
+      </h1>
+      <p class="text-muted">Manage your bus bookings from one place.</p>
+    </div>
+    <a href="{{ url_for('tickets.book_ticket') }}" class="btn btn-accent btn-lg">
+      <i class="bi bi-plus-circle me-2"></i>Book a Ticket
+    </a>
+  </div>
+
+  <!-- ── Stats Cards ─────────────────────────────────────── -->
+  <div class="row g-4 mb-5">
+    <div class="col-sm-6 col-lg-3">
+      <div class="stat-card stat-blue">
+        <div class="stat-icon"><i class="bi bi-ticket-perforated-fill"></i></div>
+        <div class="stat-number">{{ stats.total }}</div>
+        <div class="stat-label">Total Tickets</div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="stat-card stat-green">
+        <div class="stat-icon"><i class="bi bi-check-circle-fill"></i></div>
+        <div class="stat-number">{{ stats.confirmed }}</div>
+        <div class="stat-label">Confirmed</div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="stat-card stat-orange">
+        <div class="stat-icon"><i class="bi bi-calendar-event-fill"></i></div>
+        <div class="stat-number">
+          {% if recent_tickets %}
+            {{ recent_tickets[0].travel_date if recent_tickets else '—' }}
+          {% else %}—{% endif %}
+        </div>
+        <div class="stat-label">Next Trip</div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="stat-card stat-purple">
+        <div class="stat-icon"><i class="bi bi-qr-code"></i></div>
+        <div class="stat-number">QR</div>
+        <div class="stat-label">Digital Tickets</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Recent Tickets Table ─────────────────────────────── -->
+  <div class="bp-card">
+    <div class="bp-card-header d-flex align-items-center justify-content-between">
+      <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Recent Bookings</h5>
+      <a href="{{ url_for('tickets.my_tickets') }}" class="btn btn-sm btn-outline-primary">
+        View All
+      </a>
+    </div>
+    <div class="bp-card-body">
+      {% if recent_tickets %}
+      <div class="table-responsive">
+        <table class="table bp-table">
+          <thead>
+            <tr>
+              <th>Ticket ID</th>
+              <th>Bus</th>
+              <th>Route</th>
+              <th>Seat</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ticket in recent_tickets %}
+            <tr>
+              <td><span class="ticket-id-badge">{{ ticket.ticket_id }}</span></td>
+              <td><strong>{{ ticket.bus_number }}</strong></td>
+              <td>
+                <span class="route-text">
+                  {{ ticket.from_location }}
+                  <i class="bi bi-arrow-right mx-1 text-muted"></i>
+                  {{ ticket.to_location }}
+                </span>
+              </td>
+              <td><span class="seat-badge">{{ ticket.seat_number }}</span></td>
+              <td>{{ ticket.travel_date }}</td>
+              <td>
+                <span class="badge bg-success-soft text-success">
+                  <i class="bi bi-check-circle me-1"></i>{{ ticket.status|title }}
+                </span>
+              </td>
+              <td>
+                <a href="{{ url_for('tickets.view_ticket', ticket_id=ticket._id) }}"
+                   class="btn btn-sm btn-outline-primary">
+                  <i class="bi bi-eye me-1"></i>View
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <i class="bi bi-ticket-perforated display-3 text-muted mb-3 d-block"></i>
+        <h5 class="text-muted">No tickets yet</h5>
+        <p class="text-muted">Book your first bus ticket to get started!</p>
+        <a href="{{ url_for('tickets.book_ticket') }}" class="btn btn-accent mt-2">
+          <i class="bi bi-plus-circle me-2"></i>Book Now
+        </a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- ── Quick Actions ─────────────────────────────────────── -->
+  <div class="row g-4 mt-2">
+    <div class="col-md-6">
+      <a href="{{ url_for('tickets.book_ticket') }}" class="quick-action-card qa-book text-decoration-none">
+        <i class="bi bi-ticket-perforated-fill quick-action-icon"></i>
+        <div>
+          <div class="qa-title">Book New Ticket</div>
+          <div class="qa-sub">Select bus, seat &amp; date</div>
+        </div>
+        <i class="bi bi-arrow-right ms-auto"></i>
+      </a>
+    </div>
+    <div class="col-md-6">
+      <a href="{{ url_for('tickets.my_tickets') }}" class="quick-action-card qa-view text-decoration-none">
+        <i class="bi bi-collection-fill quick-action-icon"></i>
+        <div>
+          <div class="qa-title">My All Tickets</div>
+          <div class="qa-sub">View &amp; download QR codes</div>
+        </div>
+        <i class="bi bi-arrow-right ms-auto"></i>
+      </a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

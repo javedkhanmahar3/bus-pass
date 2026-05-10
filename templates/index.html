@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}BusPass Cloud – Smart Bus Ticketing{% endblock %}
+
+{% block content %}
+<!-- ── Hero Section ──────────────────────────────────────── -->
+<section class="bp-hero">
+  <div class="container py-5">
+    <div class="row align-items-center min-vh-75">
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <span class="badge bp-badge mb-3">
+          <i class="bi bi-cloud-check me-1"></i> Cloud-Powered Platform
+        </span>
+        <h1 class="hero-title">
+          Book Your Bus<br>
+          <span class="hero-accent">Pass Online</span>
+        </h1>
+        <p class="hero-sub mt-4">
+          Fast, secure, and paperless bus ticketing. Select your route,
+          pick your seat, and get a digital QR ticket instantly — stored
+          safely on MongoDB Atlas.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-5">
+          <a href="{{ url_for('auth.register') }}" class="btn btn-accent btn-lg px-4">
+            <i class="bi bi-rocket-takeoff me-2"></i>Get Started Free
+          </a>
+          <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg px-4">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <div class="hero-card-stack">
+          <div class="floating-ticket">
+            <div class="ft-header">
+              <span><i class="bi bi-bus-front-fill me-1"></i>BUS-101</span>
+              <span class="ft-badge">CONFIRMED</span>
+            </div>
+            <div class="ft-route">
+              <div>
+                <div class="ft-city">Karachi</div>
+                <div class="ft-label">FROM</div>
+              </div>
+              <div class="ft-arrow"><i class="bi bi-arrow-right-circle-fill"></i></div>
+              <div>
+                <div class="ft-city">Hyderabad</div>
+                <div class="ft-label">TO</div>
+              </div>
+            </div>
+            <div class="ft-footer">
+              <span><i class="bi bi-qr-code me-1"></i>BUS-A3F2-2024</span>
+              <span><i class="bi bi-person me-1"></i>Seat 12</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features Section ──────────────────────────────────── -->
+<section class="py-5 bg-features">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">Why BusPass Cloud?</h2>
+    <div class="row g-4">
+      {% set features = [
+        ('ticket-perforated-fill', 'Instant Digital Tickets', 'Get a QR-code ticket the moment you book. No printing required.', 'feature-orange'),
+        ('shield-lock-fill',       'Secure &amp; Private',        'Passwords are bcrypt-hashed. Data stored on encrypted MongoDB Atlas.', 'feature-green'),
+        ('phone-fill',             'Fully Responsive',        'Works beautifully on mobile, tablet, and desktop.', 'feature-blue'),
+        ('cloud-check-fill',       'Cloud Hosted',            'MongoDB Atlas keeps your bookings safe and always accessible.', 'feature-purple'),
+        ('lightning-charge-fill',  'Real-Time Seat Check',   'Live seat availability — no double bookings, ever.', 'feature-red'),
+        ('gear-fill',              'Admin Dashboard',         'Full admin panel to manage all bookings and users.', 'feature-teal'),
+      ] %}
+      {% for icon, title, desc, cls in features %}
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card {{ cls }}">
+          <div class="feature-icon"><i class="bi bi-{{ icon }}"></i></div>
+          <h5 class="feature-title mt-3">{{ title }}</h5>
+          <p class="feature-desc mb-0">{{ desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA Section ───────────────────────────────────────── -->
+<section class="py-5 bp-cta">
+  <div class="container text-center py-4">
+    <h2 class="cta-title">Ready to travel smarter?</h2>
+    <p class="cta-sub mt-3">Create your free account and book your first bus ticket in under 2 minutes.</p>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-accent btn-lg mt-4 px-5">
+      <i class="bi bi-arrow-right-circle me-2"></i>Create Free Account
+    </a>
+  </div>
+</section>
+{% endblock %}

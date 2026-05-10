@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Ticket {{ ticket.ticket_id }} – BusPass Cloud{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <a href="{{ url_for('tickets.my_tickets') }}" class="btn btn-sm btn-outline-secondary">
+          <i class="bi bi-arrow-left me-1"></i>Back
+        </a>
+        <h1 class="page-title mb-0">Your <span class="text-accent">Digital Ticket</span></h1>
+      </div>
+
+      <!-- ── Ticket Card ──────────────────────────────────── -->
+      <div class="digital-ticket" id="ticketCard">
+
+        <!-- Ticket Header -->
+        <div class="dt-header">
+          <div class="dt-brand">
+            <i class="bi bi-bus-front-fill me-2"></i>BusPass Cloud
+          </div>
+          <span class="dt-status">
+            <i class="bi bi-check-circle-fill me-1"></i>{{ ticket.status|upper }}
+          </span>
+        </div>
+
+        <!-- Route Banner -->
+        <div class="dt-route">
+          <div class="dt-city-block">
+            <div class="dt-city">{{ ticket.from_location }}</div>
+            <div class="dt-city-label">DEPARTURE</div>
+          </div>
+          <div class="dt-route-arrow">
+            <div class="dt-bus-line"></div>
+            <i class="bi bi-bus-front-fill dt-bus-icon"></i>
+          </div>
+          <div class="dt-city-block text-end">
+            <div class="dt-city">{{ ticket.to_location }}</div>
+            <div class="dt-city-label">ARRIVAL</div>
+          </div>
+        </div>
+
+        <!-- Perforated Divider -->
+        <div class="dt-divider">
+          <div class="dt-circle dt-circle-left"></div>
+          <div class="dt-dashes"></div>
+          <div class="dt-circle dt-circle-right"></div>
+        </div>
+
+        <!-- Details Grid -->
+        <div class="dt-details">
+          <div class="row g-3">
+            <div class="col-6 col-md-3">
+              <div class="dt-detail-label">Ticket ID</div>
+              <div class="dt-detail-value small">{{ ticket.ticket_id }}</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="dt-detail-label">Bus</div>
+              <div class="dt-detail-value">{{ ticket.bus_number }}</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="dt-detail-label">Seat</div>
+              <div class="dt-detail-value text-accent">{{ ticket.seat_number }}</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="dt-detail-label">Fare</div>
+              <div class="dt-detail-value text-success">₨{{ ticket.fare }}</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="dt-detail-label">Passenger</div>
+              <div class="dt-detail-value">{{ ticket.passenger_name }}</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="dt-detail-label">Age</div>
+              <div class="dt-detail-value">{{ ticket.passenger_age }}</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="dt-detail-label">Travel Date</div>
+              <div class="dt-detail-value">{{ ticket.travel_date }}</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="dt-detail-label">Booked By</div>
+              <div class="dt-detail-value">{{ ticket.username }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Perforated Divider -->
+        <div class="dt-divider">
+          <div class="dt-circle dt-circle-left"></div>
+          <div class="dt-dashes"></div>
+          <div class="dt-circle dt-circle-right"></div>
+        </div>
+
+        <!-- QR Code Section -->
+        <div class="dt-qr-section">
+          <div class="dt-qr-wrap">
+            <img src="data:image/png;base64,{{ qr_base64 }}"
+                 alt="QR Code for {{ ticket.ticket_id }}"
+                 class="dt-qr-img">
+          </div>
+          <div class="dt-qr-info">
+            <div class="dt-detail-label mb-1">SCAN TO VERIFY</div>
+            <div class="dt-qr-id">{{ ticket.ticket_id }}</div>
+            <div class="text-muted small mt-1">
+              Booked on {{ ticket.booked_at.strftime('%d %b %Y') if ticket.booked_at else 'N/A' }}
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /digital-ticket -->
+
+      <!-- ── Action Buttons ─────────────────────────────── -->
+      <div class="d-flex flex-wrap gap-3 mt-4">
+        <button onclick="window.print()" class="btn btn-outline-primary">
+          <i class="bi bi-printer me-2"></i>Print Ticket
+        </button>
+        <a href="{{ url_for('tickets.book_ticket') }}" class="btn btn-accent">
+          <i class="bi bi-plus-circle me-2"></i>Book Another
+        </a>
+        <a href="{{ url_for('tickets.my_tickets') }}" class="btn btn-outline-secondary">
+          <i class="bi bi-collection me-2"></i>All Tickets
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+@media print {
+  .bp-navbar, .bp-footer, .btn, .alert { display: none !important; }
+  .digital-ticket { box-shadow: none !important; }
+}
+</style>
+{% endblock %}

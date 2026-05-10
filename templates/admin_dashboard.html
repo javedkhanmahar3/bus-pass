@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard – BusPass Cloud{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <!-- Header -->
+  <div class="d-flex align-items-center gap-3 mb-5">
+    <div class="admin-badge-icon"><i class="bi bi-shield-lock-fill"></i></div>
+    <div>
+      <h1 class="page-title mb-1">Admin <span class="text-accent">Dashboard</span></h1>
+      <p class="text-muted mb-0">Manage all bookings and users.</p>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="row g-4 mb-5">
+    <div class="col-sm-4">
+      <div class="stat-card stat-blue">
+        <div class="stat-icon"><i class="bi bi-ticket-perforated-fill"></i></div>
+        <div class="stat-number">{{ stats.total_tickets }}</div>
+        <div class="stat-label">Total Bookings</div>
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="stat-card stat-green">
+        <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+        <div class="stat-number">{{ stats.total_users }}</div>
+        <div class="stat-label">Registered Users</div>
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="stat-card stat-orange">
+        <div class="stat-icon"><i class="bi bi-check-circle-fill"></i></div>
+        <div class="stat-number">{{ stats.confirmed }}</div>
+        <div class="stat-label">Confirmed</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- All Bookings Table -->
+  <div class="bp-card">
+    <div class="bp-card-header">
+      <h5 class="mb-0"><i class="bi bi-table me-2"></i>All Bookings</h5>
+    </div>
+    <div class="bp-card-body">
+      {% if tickets %}
+      <div class="table-responsive">
+        <table class="table bp-table">
+          <thead>
+            <tr>
+              <th>Ticket ID</th>
+              <th>User</th>
+              <th>Passenger</th>
+              <th>Bus</th>
+              <th>Route</th>
+              <th>Seat</th>
+              <th>Date</th>
+              <th>Fare</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ticket in tickets %}
+            <tr>
+              <td><span class="ticket-id-badge small">{{ ticket.ticket_id }}</span></td>
+              <td>{{ ticket.username }}</td>
+              <td>{{ ticket.passenger_name }}</td>
+              <td><strong>{{ ticket.bus_number }}</strong></td>
+              <td class="text-nowrap">
+                {{ ticket.from_location }} → {{ ticket.to_location }}
+              </td>
+              <td><span class="seat-badge">{{ ticket.seat_number }}</span></td>
+              <td>{{ ticket.travel_date }}</td>
+              <td class="text-success">₨{{ ticket.fare }}</td>
+              <td>
+                <span class="badge bg-success-soft text-success">{{ ticket.status|title }}</span>
+              </td>
+              <td>
+                <div class="d-flex gap-1">
+                  <a href="{{ url_for('tickets.view_ticket', ticket_id=ticket._id) }}"
+                     class="btn btn-sm btn-outline-primary" title="View">
+                    <i class="bi bi-eye"></i>
+                  </a>
+                  <!-- Delete form (POST to avoid accidental GET deletion) -->
+                  <form method="POST"
+                        action="{{ url_for('admin.delete_booking', ticket_id=ticket._id) }}"
+                        onsubmit="return confirm('Delete this booking? This cannot be undone.');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state text-center py-5">
+        <i class="bi bi-inbox display-3 text-muted mb-3 d-block"></i>
+        <h5 class="text-muted">No bookings in the system yet.</h5>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}

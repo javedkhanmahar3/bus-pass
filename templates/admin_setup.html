@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Admin Setup – BusPass Cloud{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-icon" style="background:var(--color-warning)">
+        <i class="bi bi-shield-lock-fill"></i>
+      </div>
+      <h2 class="auth-title">Admin Setup</h2>
+      <p class="auth-sub text-warning">One-time setup — remove this route after use!</p>
+    </div>
+
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label fw-500">Admin Username</label>
+        <input type="text" name="username" class="form-control bp-input"
+               value="admin" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-500">Admin Email</label>
+        <input type="email" name="email" class="form-control bp-input"
+               placeholder="admin@example.com" required>
+      </div>
+      <div class="mb-4">
+        <label class="form-label fw-500">Admin Password</label>
+        <input type="password" name="password" class="form-control bp-input"
+               placeholder="Strong password" required>
+      </div>
+      <button type="submit" class="btn btn-warning w-100 btn-lg text-dark fw-600">
+        <i class="bi bi-shield-lock me-2"></i>Create Admin Account
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Register – BusPass Cloud{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card" style="max-width:480px;">
+    <div class="auth-header">
+      <div class="auth-icon"><i class="bi bi-person-plus-fill"></i></div>
+      <h2 class="auth-title">Create Account</h2>
+      <p class="auth-sub">Join BusPass Cloud for free</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('auth.register') }}" novalidate>
+      <div class="mb-3">
+        <label for="username" class="form-label fw-500">Username</label>
+        <div class="input-group-custom">
+          <i class="bi bi-person input-icon"></i>
+          <input type="text" id="username" name="username" class="form-control bp-input"
+                 placeholder="Choose a username" required minlength="3" autocomplete="username">
+        </div>
+        <div class="form-text">At least 3 characters.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label fw-500">Email Address</label>
+        <div class="input-group-custom">
+          <i class="bi bi-envelope input-icon"></i>
+          <input type="email" id="email" name="email" class="form-control bp-input"
+                 placeholder="you@example.com" required autocomplete="email">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label fw-500">Password</label>
+        <div class="input-group-custom">
+          <i class="bi bi-lock input-icon"></i>
+          <input type="password" id="password" name="password" class="form-control bp-input"
+                 placeholder="Min 6 characters" required minlength="6" autocomplete="new-password">
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label for="confirm_password" class="form-label fw-500">Confirm Password</label>
+        <div class="input-group-custom">
+          <i class="bi bi-lock-fill input-icon"></i>
+          <input type="password" id="confirm_password" name="confirm_password"
+                 class="form-control bp-input" placeholder="Repeat password"
+                 required autocomplete="new-password">
+        </div>
+        <div id="pw-match-msg" class="form-text"></div>
+      </div>
+
+      <button type="submit" class="btn btn-accent w-100 btn-lg">
+        <i class="bi bi-rocket-takeoff me-2"></i>Create My Account
+      </button>
+    </form>
+
+    <p class="text-center mt-4 auth-footer-text">
+      Already have an account?
+      <a href="{{ url_for('auth.login') }}" class="auth-link">Login here</a>
+    </p>
+  </div>
+</div>
+
+{% block extra_js %}
+<script>
+  // Live password-match feedback
+  const pw  = document.getElementById('password');
+  const cpw = document.getElementById('confirm_password');
+  const msg = document.getElementById('pw-match-msg');
+  function checkMatch(){
+    if(cpw.value === ''){msg.textContent=''; return;}
+    if(pw.value === cpw.value){
+      msg.textContent = '✓ Passwords match';
+      msg.className = 'form-text text-success';
+    } else {
+      msg.textContent = '✗ Passwords do not match';
+      msg.className = 'form-text text-danger';
+    }
+  }
+  pw.addEventListener('input', checkMatch);
+  cpw.addEventListener('input', checkMatch);
+</script>
+{% endblock %}
+{% endblock %}

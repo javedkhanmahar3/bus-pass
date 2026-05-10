@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}My Tickets – BusPass Cloud{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-5">
+    <div>
+      <h1 class="page-title">My <span class="text-accent">Tickets</span></h1>
+      <p class="text-muted">All your booked bus passes in one place.</p>
+    </div>
+    <a href="{{ url_for('tickets.book_ticket') }}" class="btn btn-accent">
+      <i class="bi bi-plus-circle me-2"></i>Book New Ticket
+    </a>
+  </div>
+
+  {% if tickets %}
+  <div class="row g-4">
+    {% for ticket in tickets %}
+    <div class="col-md-6 col-lg-4">
+      <div class="ticket-mini-card">
+        <div class="tmc-header">
+          <span class="tmc-bus">{{ ticket.bus_number }}</span>
+          <span class="badge bg-success-soft text-success small">{{ ticket.status|title }}</span>
+        </div>
+        <div class="tmc-route">
+          <span class="tmc-city">{{ ticket.from_location }}</span>
+          <i class="bi bi-arrow-right mx-2 text-muted"></i>
+          <span class="tmc-city">{{ ticket.to_location }}</span>
+        </div>
+        <div class="tmc-details">
+          <div class="tmc-detail">
+            <i class="bi bi-person me-1"></i>{{ ticket.passenger_name }}
+          </div>
+          <div class="tmc-detail">
+            <i class="bi bi-grid me-1"></i>Seat {{ ticket.seat_number }}
+          </div>
+          <div class="tmc-detail">
+            <i class="bi bi-calendar me-1"></i>{{ ticket.travel_date }}
+          </div>
+          <div class="tmc-detail text-success">
+            <i class="bi bi-currency-dollar me-1"></i>₨{{ ticket.fare }}
+          </div>
+        </div>
+        <div class="tmc-footer">
+          <span class="tmc-id">{{ ticket.ticket_id }}</span>
+          <a href="{{ url_for('tickets.view_ticket', ticket_id=ticket._id) }}"
+             class="btn btn-sm btn-accent">
+            <i class="bi bi-qr-code me-1"></i>View QR
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state text-center py-5">
+    <i class="bi bi-ticket-perforated display-2 text-muted mb-3 d-block"></i>
+    <h4 class="text-muted">No bookings yet</h4>
+    <p class="text-muted">Start by booking your first bus ticket.</p>
+    <a href="{{ url_for('tickets.book_ticket') }}" class="btn btn-accent mt-3">
+      <i class="bi bi-plus-circle me-2"></i>Book a Ticket
+    </a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
